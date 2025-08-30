@@ -1,0 +1,14 @@
+# Orpheus TTS 環境設定
+# 請複製此檔案為 .env 並填入實際值
+
+# Hugging Face Token (用於下載模型)
+HUGGING_FACE_TOKEN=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
+
+# Orpheus TTS 模型設定
+TTS_MODEL_ID=lillianhuang/orpheus-3b-ft-0818-v2-2
+TTS_TOKENIZER_ID=lillianhuang/orpheus-3b-ft-0818-v2-2
+TTS_DEFAULT_VOICE=湘湘
+
+# 其他設定
+# CUDA_VISIBLE_DEVICES=0  # 指定 GPU 設備
+# HF_HOME=./orpheus_tts/models  # Hugging Face 模型快取目錄

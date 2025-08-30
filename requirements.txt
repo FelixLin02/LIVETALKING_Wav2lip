@@ -42,3 +42,28 @@ accelerate
 librosa
 openai
 websockets==12.0
+
+# Orpheus TTS 服務相依性
+# 核心 AI 框架
+torch>=2.0.0
+torchaudio>=2.0.0
+transformers>=4.30.0
+accelerate
+bitsandbytes>=0.40.0
+huggingface_hub
+
+# 音訊處理
+soundfile>=0.12.0
+pyrubberband
+pydub
+mutagen>=1.47.0
+
+# 中文處理
+opencc
+
+# SNAC 模型
+snac>=1.2.1
+
+# 其他工具
+numpy
+

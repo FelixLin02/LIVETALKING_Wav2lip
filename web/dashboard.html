@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -176,9 +177,17 @@
         }
 
         @keyframes blink {
-            0% { opacity: 1; }
-            50% { opacity: 0.3; }
-            100% { opacity: 1; }
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 1;
+            }
         }
 
         .mode-switch {
@@ -219,7 +228,7 @@
             color: #6c757d;
             font-size: 0.9rem;
         }
-        
+
         .voice-record-btn {
             width: 60px;
             height: 60px;
@@ -231,52 +240,55 @@
             align-items: center;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
             margin: 0 auto;
         }
-        
+
         .voice-record-btn:hover {
             background-color: var(--secondary-color);
             transform: scale(1.05);
         }
-        
+
         .voice-record-btn:active {
             background-color: #dc3545;
             transform: scale(0.95);
         }
-        
+
         .voice-record-btn i {
             font-size: 24px;
         }
-        
+
         .voice-record-label {
             text-align: center;
             margin-top: 10px;
             font-size: 14px;
             color: #6c757d;
         }
-        
+
         .video-size-control {
             margin-top: 15px;
         }
-        
+
         .recording-pulse {
             animation: pulse 1.5s infinite;
         }
-        
+
         @keyframes pulse {
             0% {
                 box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
             }
+
             70% {
                 box-shadow: 0 0 0 15px rgba(220, 53, 69, 0);
             }
+
             100% {
                 box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
             }
         }
     </style>
 </head>
+
 <body>
     <div class="dashboard-container">
         <div class="row">
@@ -303,7 +315,7 @@
                                 <span>录制中</span>
                             </div>
                         </div>
-                        
+
                         <div class="controls-container">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
@@ -319,7 +331,8 @@
                                         <button class="btn btn-outline-primary flex-grow-1 me-2" id="btn_start_record">
                                             <i class="bi bi-record-fill"></i> 开始录制
                                         </button>
-                                        <button class="btn btn-outline-danger flex-grow-1" id="btn_stop_record" disabled>
+                                        <button class="btn btn-outline-danger flex-grow-1" id="btn_stop_record"
+                                            disabled>
                                             <i class="bi bi-stop-fill"></i> 停止录制
                                         </button>
                                     </div>
@@ -329,12 +342,14 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="video-size-control">
-                                        <label for="video-size-slider" class="form-label">视频大小调节: <span id="video-size-value">100%</span></label>
-                                        <input type="range" class="form-range" id="video-size-slider" min="50" max="150" value="100">
+                                        <label for="video-size-slider" class="form-label">视频大小调节: <span
+                                                id="video-size-value">100%</span></label>
+                                        <input type="range" class="form-range" id="video-size-slider" min="50" max="150"
+                                            value="100">
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div class="settings-panel mt-3">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -356,10 +371,13 @@
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs" id="interaction-tabs" role="tablist">
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="chat-tab" data-bs-toggle="tab" data-bs-target="#chat" type="button" role="tab" aria-controls="chat" aria-selected="true">对话模式</button>
+                                <button class="nav-link active" id="chat-tab" data-bs-toggle="tab"
+                                    data-bs-target="#chat" type="button" role="tab" aria-controls="chat"
+                                    aria-selected="true">对话模式</button>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="tts-tab" data-bs-toggle="tab" data-bs-target="#tts" type="button" role="tab" aria-controls="tts" aria-selected="false">朗读模式</button>
+                                <button class="nav-link" id="tts-tab" data-bs-toggle="tab" data-bs-target="#tts"
+                                    type="button" role="tab" aria-controls="tts" aria-selected="false">朗读模式</button>
                             </li>
                         </ul>
                     </div>
@@ -372,29 +390,68 @@
                                         系统: 欢迎使用livetalking，请点击"开始连接"按钮开始对话。
                                     </div>
                                 </div>
-                                
+
                                 <form id="chat-form">
                                     <div class="input-group mb-3">
-                                        <textarea class="form-control" id="chat-message" rows="3" placeholder="输入您想对数字人说的话..."></textarea>
+                                        <textarea class="form-control" id="chat-message" rows="3"
+                                            placeholder="输入您想对数字人说的话..."></textarea>
                                         <button class="btn btn-primary" type="submit">
                                             <i class="bi bi-send"></i> 发送
                                         </button>
                                     </div>
                                 </form>
-                                
+
                                 <!-- 按住说话按钮 -->
                                 <div class="voice-record-btn" id="voice-record-btn">
                                     <i class="bi bi-mic-fill"></i>
                                 </div>
                                 <div class="voice-record-label">按住说话，松开发送</div>
                             </div>
-                            
+
                             <!-- 朗读模式 -->
                             <div class="tab-pane fade" id="tts" role="tabpanel" aria-labelledby="tts-tab">
+                                <!-- 快速情緒音檔按鈕 -->
+                                <div class="mb-4">
+                                    <label class="form-label">快速情緒音檔</label>
+                                    <div class="row g-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-success w-100 emotion-btn"
+                                                data-emotion="關心">
+                                                <i class="bi bi-heart"></i><br>關心
+                                            </button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-warning w-100 emotion-btn"
+                                                data-emotion="開心">
+                                                <i class="bi bi-emoji-smile"></i><br>開心
+                                            </button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-danger w-100 emotion-btn"
+                                                data-emotion="斥責">
+                                                <i class="bi bi-exclamation-triangle"></i><br>斥責
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted">點擊按鈕直接播放對應情緒音檔</small>
+                                    </div>
+                                </div>
+
+                                <!-- 音檔上傳 -->
+                                <div class="mb-3">
+                                    <label for="audio-upload" class="form-label">上傳音檔</label>
+                                    <input type="file" class="form-control" id="audio-upload" accept=".wav,.mp3,.ogg"
+                                        multiple>
+                                    <div class="form-text">支援 WAV, MP3, OGG 格式</div>
+                                </div>
+
+                                <!-- 文字朗讀 -->
                                 <form id="echo-form">
                                     <div class="mb-3">
                                         <label for="message" class="form-label">输入要朗读的文本</label>
-                                        <textarea class="form-control" id="message" rows="6" placeholder="输入您想让数字人朗读的文字..."></textarea>
+                                        <textarea class="form-control" id="message" rows="4"
+                                            placeholder="输入您想让数字人朗读的文字..."></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-primary w-100">
                                         <i class="bi bi-volume-up"></i> 朗读文本
@@ -421,8 +478,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        $(document).ready(function() {
-            $('#video-size-slider').on('input', function() {
+        $(document).ready(function () {
+            $('#video-size-slider').on('input', function () {
                 const value = $(this).val();
                 $('#video-size-value').text(value + '%');
                 $('#video').css('width', value + '%');
@@ -430,10 +487,10 @@
             function updateConnectionStatus(status) {
                 const statusIndicator = $('#connection-status');
                 const statusText = $('#status-text');
-                
+
                 statusIndicator.removeClass('status-connected status-disconnected status-connecting');
-                
-                switch(status) {
+
+                switch (status) {
                     case 'connected':
                         statusIndicator.addClass('status-connected');
                         statusText.text('已连接');
@@ -455,26 +512,26 @@
                 const messagesContainer = $('#chat-messages');
                 const messageClass = type === 'user' ? 'user-message' : 'system-message';
                 const sender = type === 'user' ? '您' : '数字人';
-                
+
                 const messageElement = $(`
                     <div class="asr-text ${messageClass}">
                         ${sender}: ${message}
                     </div>
                 `);
-                
+
                 messagesContainer.append(messageElement);
                 messagesContainer.scrollTop(messagesContainer[0].scrollHeight);
             }
 
             // 开始/停止按钮
-            $('#start').click(function() {
+            $('#start').click(function () {
                 updateConnectionStatus('connecting');
                 start();
                 $(this).hide();
                 $('#stop').show();
-                
+
                 // 添加定时器检查视频流是否已加载
-                let connectionCheckTimer = setInterval(function() {
+                let connectionCheckTimer = setInterval(function () {
                     const video = document.getElementById('video');
                     // 检查视频是否有数据
                     if (video.readyState >= 3 && video.videoWidth > 0) {
@@ -482,16 +539,16 @@
                         clearInterval(connectionCheckTimer);
                     }
                 }, 2000); // 每2秒检查一次
-                
+
                 // 60秒后如果还是连接中状态，就停止检查
-                setTimeout(function() {
+                setTimeout(function () {
                     if (connectionCheckTimer) {
                         clearInterval(connectionCheckTimer);
                     }
                 }, 60000);
             });
 
-            $('#stop').click(function() {
+            $('#stop').click(function () {
                 stop();
                 $(this).hide();
                 $('#start').show();
@@ -499,7 +556,7 @@
             });
 
             // 录制功能
-            $('#btn_start_record').click(function() {
+            $('#btn_start_record').click(function () {
                 console.log('Starting recording...');
                 fetch('/record', {
                     body: JSON.stringify({
@@ -510,7 +567,7 @@
                         'Content-Type': 'application/json'
                     },
                     method: 'POST'
-                }).then(function(response) {
+                }).then(function (response) {
                     if (response.ok) {
                         console.log('Recording started.');
                         $('#btn_start_record').prop('disabled', true);
@@ -519,12 +576,12 @@
                     } else {
                         console.error('Failed to start recording.');
                     }
-                }).catch(function(error) {
+                }).catch(function (error) {
                     console.error('Error:', error);
                 });
             });
 
-            $('#btn_stop_record').click(function() {
+            $('#btn_stop_record').click(function () {
                 console.log('Stopping recording...');
                 fetch('/record', {
                     body: JSON.stringify({
@@ -535,7 +592,7 @@
                         'Content-Type': 'application/json'
                     },
                     method: 'POST'
-                }).then(function(response) {
+                }).then(function (response) {
                     if (response.ok) {
                         console.log('Recording stopped.');
                         $('#btn_start_record').prop('disabled', false);
@@ -544,18 +601,18 @@
                     } else {
                         console.error('Failed to stop recording.');
                     }
-                }).catch(function(error) {
+                }).catch(function (error) {
                     console.error('Error:', error);
                 });
             });
 
-            $('#echo-form').on('submit', function(e) {
+            $('#echo-form').on('submit', function (e) {
                 e.preventDefault();
                 var message = $('#message').val();
                 if (!message.trim()) return;
-                
+
                 console.log('Sending echo message:', message);
-                
+
                 fetch('/human', {
                     body: JSON.stringify({
                         text: message,
@@ -568,19 +625,113 @@
                     },
                     method: 'POST'
                 });
-                
+
                 $('#message').val('');
                 addChatMessage(`已发送朗读请求: "${message}"`, 'system');
             });
 
+            // 情緒按鈕點擊事件
+            $('.emotion-btn').on('click', function () {
+                const emotion = $(this).data('emotion');
+                const btn = $(this);
+
+                // 視覺反饋
+                btn.prop('disabled', true);
+                const originalText = btn.html();
+                btn.html('<i class="bi bi-hourglass-split"></i><br>播放中...');
+
+                console.log('Playing emotion audio:', emotion);
+
+                // 停止當前音訊
+                fetch('/interrupt_talk', {
+                    body: JSON.stringify({
+                        sessionid: parseInt(document.getElementById('sessionid').value),
+                    }),
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    method: 'POST'
+                }).then(() => {
+                    // 播放情緒音檔
+                    return fetch('/play_emotion', {
+                        body: JSON.stringify({
+                            emotion: emotion,
+                            sessionid: parseInt(document.getElementById('sessionid').value),
+                        }),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        method: 'POST'
+                    });
+                }).then(response => {
+                    if (response.ok) {
+                        addChatMessage(`正在播放情緒音檔: ${emotion}`, 'system');
+                    } else {
+                        addChatMessage(`播放失敗: ${emotion}`, 'system');
+                    }
+                }).catch(error => {
+                    console.error('Error playing emotion:', error);
+                    addChatMessage(`播放錯誤: ${emotion}`, 'system');
+                }).finally(() => {
+                    // 恢復按鈕狀態
+                    setTimeout(() => {
+                        btn.prop('disabled', false);
+                        btn.html(originalText);
+                    }, 2000);
+                });
+            });
+
+            // 音檔上傳功能
+            $('#audio-upload').on('change', function (e) {
+                const files = e.target.files;
+                if (files.length === 0) return;
+
+                Array.from(files).forEach(file => {
+                    console.log('Uploading audio file:', file.name);
+
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    formData.append('sessionid', document.getElementById('sessionid').value);
+
+                    // 停止當前音訊
+                    fetch('/interrupt_talk', {
+                        body: JSON.stringify({
+                            sessionid: parseInt(document.getElementById('sessionid').value),
+                        }),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        method: 'POST'
+                    }).then(() => {
+                        // 上傳並播放音檔
+                        return fetch('/humanaudio', {
+                            body: formData,
+                            method: 'POST'
+                        });
+                    }).then(response => {
+                        if (response.ok) {
+                            addChatMessage(`正在播放音檔: ${file.name}`, 'system');
+                        } else {
+                            addChatMessage(`上傳失敗: ${file.name}`, 'system');
+                        }
+                    }).catch(error => {
+                        console.error('Error uploading audio:', error);
+                        addChatMessage(`上傳錯誤: ${file.name}`, 'system');
+                    });
+                });
+
+                // 清空檔案選擇
+                $(this).val('');
+            });
+
             // 聊天模式表单提交
-            $('#chat-form').on('submit', function(e) {
+            $('#chat-form').on('submit', function (e) {
                 e.preventDefault();
                 var message = $('#chat-message').val();
                 if (!message.trim()) return;
-                
+
                 console.log('Sending chat message:', message);
-                
+
                 fetch('/human', {
                     body: JSON.stringify({
                         text: message,
@@ -593,7 +744,7 @@
                     },
                     method: 'POST'
                 });
-                
+
                 addChatMessage(message, 'user');
                 $('#chat-message').val('');
             });
@@ -603,20 +754,20 @@
             let audioChunks = [];
             let isRecording = false;
             let recognition;
-            
+
             // 检查浏览器是否支持语音识别
             const isSpeechRecognitionSupported = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
-            
+
             if (isSpeechRecognitionSupported) {
                 recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
                 recognition.continuous = true;
                 recognition.interimResults = true;
                 recognition.lang = 'zh-CN';
-                
-                recognition.onresult = function(event) {
+
+                recognition.onresult = function (event) {
                     let interimTranscript = '';
                     let finalTranscript = '';
-                    
+
                     for (let i = event.resultIndex; i < event.results.length; ++i) {
                         if (event.results[i].isFinal) {
                             finalTranscript += event.results[i][0].transcript;
@@ -625,53 +776,53 @@
                             $('#chat-message').val(interimTranscript);
                         }
                     }
-                    
+
                     if (finalTranscript) {
                         $('#chat-message').val(finalTranscript);
                     }
                 };
-                
-                recognition.onerror = function(event) {
+
+                recognition.onerror = function (event) {
                     console.error('语音识别错误:', event.error);
                 };
             }
-            
+
             // 按住说话按钮事件
-            $('#voice-record-btn').on('mousedown touchstart', function(e) {
+            $('#voice-record-btn').on('mousedown touchstart', function (e) {
                 e.preventDefault();
                 startRecording();
-            }).on('mouseup mouseleave touchend', function() {
+            }).on('mouseup mouseleave touchend', function () {
                 if (isRecording) {
                     stopRecording();
                 }
             });
-            
+
             // 开始录音
             function startRecording() {
                 if (isRecording) return;
-                
+
                 navigator.mediaDevices.getUserMedia({ audio: true })
-                    .then(function(stream) {
+                    .then(function (stream) {
                         audioChunks = [];
                         mediaRecorder = new MediaRecorder(stream);
-                        
-                        mediaRecorder.ondataavailable = function(e) {
+
+                        mediaRecorder.ondataavailable = function (e) {
                             if (e.data.size > 0) {
                                 audioChunks.push(e.data);
                             }
                         };
-                        
+
                         mediaRecorder.start();
                         isRecording = true;
-                        
+
                         $('#voice-record-btn').addClass('recording-pulse');
                         $('#voice-record-btn').css('background-color', '#dc3545');
-                        
+
                         if (recognition) {
                             recognition.start();
                         }
                     })
-                    .catch(function(error) {
+                    .catch(function (error) {
                         console.error('无法访问麦克风:', error);
                         alert('无法访问麦克风，请检查浏览器权限设置。');
                     });
@@ -679,24 +830,24 @@
 
             function stopRecording() {
                 if (!isRecording) return;
-                
+
                 mediaRecorder.stop();
                 isRecording = false;
-                
+
                 // 停止所有音轨
                 mediaRecorder.stream.getTracks().forEach(track => track.stop());
-                
+
                 // 视觉反馈恢复
                 $('#voice-record-btn').removeClass('recording-pulse');
                 $('#voice-record-btn').css('background-color', '');
-                
+
                 // 停止语音识别
                 if (recognition) {
                     recognition.stop();
                 }
-                
+
                 // 获取识别的文本并发送
-                setTimeout(function() {
+                setTimeout(function () {
                     const recognizedText = $('#chat-message').val().trim();
                     if (recognizedText) {
                         // 发送识别的文本
@@ -712,22 +863,22 @@
                             },
                             method: 'POST'
                         });
-                        
+
                         addChatMessage(recognizedText, 'user');
                         $('#chat-message').val('');
                     }
-                }, 500); 
+                }, 500);
             }
 
             // WebRTC 相关功能
             if (typeof window.onWebRTCConnected === 'function') {
                 const originalOnConnected = window.onWebRTCConnected;
-                window.onWebRTCConnected = function() {
+                window.onWebRTCConnected = function () {
                     updateConnectionStatus('connected');
                     if (originalOnConnected) originalOnConnected();
                 };
             } else {
-                window.onWebRTCConnected = function() {
+                window.onWebRTCConnected = function () {
                     updateConnectionStatus('connected');
                 };
             }
@@ -735,12 +886,12 @@
             // 当连接断开时更新状态
             if (typeof window.onWebRTCDisconnected === 'function') {
                 const originalOnDisconnected = window.onWebRTCDisconnected;
-                window.onWebRTCDisconnected = function() {
+                window.onWebRTCDisconnected = function () {
                     updateConnectionStatus('disconnected');
                     if (originalOnDisconnected) originalOnDisconnected();
                 };
             } else {
-                window.onWebRTCDisconnected = function() {
+                window.onWebRTCDisconnected = function () {
                     updateConnectionStatus('disconnected');
                 };
             }
@@ -753,16 +904,16 @@
                 if (sdk) {
                     sdk.close();
                 }
-                
+
                 sdk = new SrsRtcWhipWhepAsync();
                 $('#video').prop('srcObject', sdk.stream);
-                
+
                 var host = window.location.hostname;
                 var url = "http://" + host + ":1985/rtc/v1/whep/?app=live&stream=livestream";
-                
-                sdk.play(url).then(function(session) {
+
+                sdk.play(url).then(function (session) {
                     console.log('WebRTC播放已启动，会话ID:', session.sessionid);
-                }).catch(function(reason) {
+                }).catch(function (reason) {
                     sdk.close();
                     console.error('WebRTC播放失败:', reason);
                 });
@@ -770,4 +921,5 @@
         });
     </script>
 </body>
+
 </html>
